@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - GestionHotel</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <!-- CARTE GAUCHE : PRESENTATION -->
+        <section class="auth-welcome">
+
+            <div class="welcome-illustration">
+
+                <span class="floating-plane">✈️</span>
+                <span class="floating-cloud cloud-one">☁️</span>
+                <span class="floating-cloud cloud-two">☁️</span>
+
+                <div class="hot-air-balloon">
+                    🎈
+                </div>
+
+                <span class="floating-suitcase">🧳</span>
+                <span class="floating-car">🚕</span>
+
+            </div>
+
+            <div class="welcome-content">
+
+                <h2>Travel The World<br>With Us</h2>
+
+                <p>
+                    Découvrez de magnifiques hôtels et profitez
+                    des meilleures expériences de voyage.
+                    Réservez facilement votre prochain séjour
+                    avec GestionHotel.
+                </p>
+
+                <a href="/hotels" class="welcome-button">
+                    Let's Go!
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CARTE DROITE : CONNEXION -->
+        <section class="auth-form-panel">
+
+            <div class="auth-form-content">
+
+                <div class="auth-icon">
+                    🌐
+                </div>
+
+                <h1>Login To Your Account</h1>
+
+                <p class="description">
+                    Bienvenue sur GestionHotel !
+                    Connectez-vous à votre compte.
+                </p>
+
+                <form th:action="@{/connexion}" method="post">
+
+                    <p class="error-message"
+                       th:if="${param.erreur}">
+                        Adresse email ou mot de passe incorrect.
+                    </p>
+
+                    <div class="form-group">
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Email"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Password"
+                            required>
+
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Login
+                    </button>
+
+                </form>
+
+                <div class="auth-divider">
+                    <span>or continue with</span>
+                </div>
+
+                <div class="social-icons">
+                    <span>🌐</span>
+                    <span>G</span>
+                    <span>✦</span>
+                </div>
+
+                <p class="auth-footer">
+                    Don't have an account?
+                    <a th:href="@{/inscription}">Sign Up</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

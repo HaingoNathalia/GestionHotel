@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des réservations - GestionHotel</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+    <style>
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            overflow-x: auto;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .table-container h2 {
+            color: #287ca5;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e8edf2;
+        }
+
+        th {
+            background: #eaf6fc;
+            color: #287ca5;
+        }
+
+        tr:hover {
+            background: #f8fcff;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .validee {
+            background: #d9f5e4;
+            color: #21834a;
+        }
+
+        .refusee {
+            background: #ffe0e0;
+            color: #c0392b;
+        }
+
+        .attente {
+            background: #fff0d8;
+            color: #96620b;
+        }
+
+        .ancien-statut {
+            background: #e8edf2;
+            color: #555;
+        }
+
+        .action-form {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            min-width: 220px;
+        }
+
+        .action-form select,
+        .action-form textarea {
+            padding: 9px;
+            border: 1px solid #cbdce8;
+            border-radius: 8px;
+            background: white;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .action-form textarea {
+            min-height: 75px;
+            resize: vertical;
+        }
+
+        .motif-container {
+            display: none;
+        }
+
+        .btn-save {
+            padding: 9px 13px;
+            border: none;
+            border-radius: 8px;
+            background: #55a9d1;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn-save:hover {
+            background: #328bb8;
+        }
+
+        .message-success {
+            background: #d9f5e4;
+            color: #21834a;
+            padding: 13px;
+            border-radius: 9px;
+            margin-top: 20px;
+        }
+
+        .message-error {
+            background: #ffe0e0;
+            color: #c0392b;
+            padding: 13px;
+            border-radius: 9px;
+            margin-top: 20px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .page-description {
+            color: #777;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <aside class="sidebar">
+        <h2>GestionHotel</h2>
+        <p>Administration</p>
+
+        <nav>
+            <a th:href="@{/admin}">Dashboard</a>
+            <a th:href="@{/admin/hotels}">Gestion des hôtels</a>
+            <a th:href="@{/admin/chambres}">Gestion des chambres</a>
+            <a th:href="@{/admin/reservations}" class="active">
+                Gestion des réservations
+            </a>
+            <a th:href="@{/admin/utilisateurs}">Gestion des utilisateurs</a>
+        </nav>
+
+        <form th:action="@{/deconnexion}" method="post">
+            <button type="submit">Déconnexion</button>
+        </form>
+    </aside>
+
+    <main class="main-content">
+
+        <h1>Gestion des réservations</h1>
+
+        <p class="page-description">
+            Consultez et gérez les réservations effectuées par les clients.
+        </p>
+
+        <div th:if="${message}" class="message-success"
+             th:text="${message}"></div>
+
+        <div th:if="${erreur}" class="message-error"
+             th:text="${erreur}"></div>
+
+        <div class="table-container">
+
+            <h2>Liste des réservations</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Client</th>
+                        <th>Hôtel</th>
+                        <th>Chambre</th>
+                        <th>Clients</th>
+                        <th>Arrivée</th>
+                        <th>Départ</th>
+                        <th>Nuits</th>
+                        <th>Prix total</th>
+                        <th>Statut actuel</th>
+                        <th>Modifier le statut</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="reservation : ${reservations}">
+
+                        <td th:text="${reservation.id}"></td>
+                        <td th:text="${reservation.utilisateur.nom}"></td>
+                        <td th:text="${reservation.chambre.hotel.nom}"></td>
+                        <td th:text="${reservation.chambre.type}"></td>
+                        <td th:text="${reservation.nombreClients}"></td>
+                        <td th:text="${reservation.dateArrivee}"></td>
+                        <td th:text="${reservation.dateDepart}"></td>
+                        <td th:text="${reservation.nombreNuits}"></td>
+
+                        <td>
+                            <span th:text="${#numbers.formatDecimal(reservation.prixTotal, 0, 'COMMA', 0, 'POINT')} + ' Ar'"></span>
+                        </td>
+
+                        <td>
+                            <span class="status"
+                                  th:classappend="${reservation.statut == 'Validée' or reservation.statut == 'Confirmée'} ? 'validee' :
+                                                  (${reservation.statut == 'Refusée'} ? 'refusee' :
+                                                  (${reservation.statut == 'En attente'} ? 'attente' : 'ancien-statut'))"
+                                  th:text="${reservation.statut}">
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <form class="action-form"
+                                  th:action="@{/admin/reservations/modifier-statut/{id}(id=${reservation.id})}"
+                                  method="post">
+
+                                <select name="statut"
+                                        class="statut-select"
+                                        required>
+
+                                    <option value="Validée"
+                                            th:selected="${reservation.statut == 'Validée' or reservation.statut == 'Confirmée'}">
+                                        Validée
+                                    </option>
+
+                                    <option value="Refusée"
+                                            th:selected="${reservation.statut == 'Refusée'}">
+                                        Refusée
+                                    </option>
+
+                                    <option value="En attente"
+                                            th:selected="${reservation.statut == 'En attente'}">
+                                        En attente
+                                    </option>
+
+                                </select>
+
+                                <div class="motif-container">
+                                    <label>Motif du refus :</label>
+
+                                    <textarea name="motifRefus"
+                                              placeholder="Expliquez pourquoi vous refusez cette réservation..."
+                                              maxlength="1000"
+                                              th:text="${reservation.motifRefus}"></textarea>
+                                </div>
+
+                                <button type="submit" class="btn-save">
+                                    Enregistrer
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(reservations)}">
+                        <td colspan="11" class="empty-message">
+                            Aucune réservation enregistrée pour le moment.
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    document.querySelectorAll(".action-form").forEach(function(form) {
+
+        const select = form.querySelector(".statut-select");
+        const motifContainer = form.querySelector(".motif-container");
+        const textarea = form.querySelector("textarea");
+
+        function afficherMotif() {
+            if (select.value === "Refusée") {
+                motifContainer.style.display = "block";
+                textarea.required = true;
+            } else {
+                motifContainer.style.display = "none";
+                textarea.required = false;
+            }
+        }
+
+        select.addEventListener("change", afficherMotif);
+
+        afficherMotif();
+    });
+</script>
+
+</body>
+</html>

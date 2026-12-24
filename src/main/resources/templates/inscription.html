@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inscription - GestionHotel</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <!-- CARTE GAUCHE : PRESENTATION -->
+        <section class="auth-welcome">
+
+            <div class="welcome-illustration">
+
+                <span class="floating-plane">✈️</span>
+                <span class="floating-cloud cloud-one">☁️</span>
+                <span class="floating-cloud cloud-two">☁️</span>
+
+                <div class="hot-air-balloon">
+                    🎈
+                </div>
+
+                <span class="floating-suitcase">🧳</span>
+                <span class="floating-car">🚕</span>
+
+            </div>
+
+            <div class="welcome-content">
+
+                <h2>Travel The World<br>With Us</h2>
+
+                <p>
+                    Découvrez de magnifiques hôtels et profitez
+                    des meilleures expériences de voyage.
+                    Inscrivez-vous pour préparer votre prochain séjour
+                    avec GestionHotel.
+                </p>
+
+                <a th:href="@{/connexion}" class="welcome-button">
+                    Let's Go!
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CARTE DROITE : INSCRIPTION -->
+        <section class="auth-form-panel">
+
+            <div class="auth-form-content">
+
+                <div class="auth-icon">
+                    🌐
+                </div>
+
+                <h1>Create Your Account</h1>
+
+                <p class="description">
+                    Rejoignez GestionHotel et réservez
+                    facilement votre prochain séjour.
+                </p>
+
+                <form th:action="@{/inscription}" method="post">
+
+                    <p class="error-message"
+                       th:if="${erreur}"
+                       th:text="${erreur}">
+                    </p>
+
+                    <div class="form-group">
+                        <input
+                            type="text"
+                            id="nom"
+                            name="nom"
+                            placeholder="Full Name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Email"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Password"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <input
+                            type="password"
+                            id="confirmation"
+                            name="confirmation"
+                            placeholder="Confirm Password"
+                            required>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Sign Up
+                    </button>
+
+                </form>
+
+                <div class="auth-divider">
+                    <span>Join our travel community</span>
+                </div>
+
+                <div class="social-icons">
+                    <span>🌐</span>
+                    <span>G</span>
+                    <span>✦</span>
+                </div>
+
+                <p class="auth-footer">
+                    Already have an account?
+                    <a th:href="@{/connexion}">Login</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

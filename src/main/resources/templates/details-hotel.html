@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Détails de l'hôtel - GestionHotel</title>
+
+    <link rel="stylesheet" th:href="@{/css/details-hotel.css}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Gestion<span>Hotel</span></div>
+
+    <nav>
+        <a th:href="@{/accueil}">Accueil</a>
+        <a th:href="@{/hotels}">Nos hôtels</a>
+        <a th:href="@{/deconnexion}">Déconnexion</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <a th:href="@{/hotels}" class="back-link">
+        ← Retour aux hôtels
+    </a>
+
+    <section class="hotel-details">
+
+        <div class="hotel-image">
+            <img th:if="${hotel.photo != null and !#strings.isEmpty(hotel.photo)}"
+                 th:src="@{'/images/' + ${hotel.photo}}"
+                 th:alt="${hotel.nom}">
+
+            <div th:if="${hotel.photo == null or #strings.isEmpty(hotel.photo)}"
+                 class="no-image">
+                Photo non disponible
+            </div>
+        </div>
+
+        <div class="hotel-info">
+            <span class="category">HÔTEL</span>
+
+            <h1 th:text="${hotel.nom}">Nom de l'hôtel</h1>
+
+            <p class="address">
+                <span>📍</span>
+                <span th:text="${hotel.adresse}">Adresse</span>
+            </p>
+
+            <h2>À propos de cet hôtel</h2>
+
+            <p class="description"
+               th:text="${hotel.description}">
+                Description de l'hôtel
+            </p>
+        </div>
+
+    </section>
+
+    <section class="rooms-section">
+
+        <h2>Nos chambres disponibles</h2>
+
+        <p class="section-description">
+            Découvrez nos différentes catégories de chambres
+            et choisissez celle qui vous convient.
+        </p>
+
+        <div class="rooms-grid">
+
+            <div class="room-card"
+                 th:each="chambre : ${hotel.chambres}">
+
+                <div class="room-icon">🛏️</div>
+
+                <h3 th:text="${chambre.type}">
+                    Type de chambre
+                </h3>
+
+                <p>
+                    Capacité :
+                    <strong th:text="${chambre.nombrePersonnes}">
+                        2
+                    </strong>
+                    personne(s)
+                </p>
+
+                <div class="room-price">
+                    <strong th:text="${#numbers.formatDecimal(chambre.prixParNuit, 0, 'COMMA', 0, 'POINT')}">
+                        250 000
+                    </strong>
+                    Ar / nuit
+                </div>
+
+               <a th:href="@{/reservation/nouvelle(chambreId=${chambre.id})}"
+                    class="choose-button">
+                        Choisir cette chambre
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 GestionHotel - Tous droits réservés</p>
+</footer>
+
+</body>
+</html>

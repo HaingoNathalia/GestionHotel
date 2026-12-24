@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestion des hôtels - GestionHotel</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <h2>GestionHotel</h2>
+        <p>Administration</p>
+
+        <nav>
+            <a th:href="@{/admin}">Dashboard</a>
+            <a th:href="@{/admin/hotels}" class="active">Gestion des hôtels</a>
+            <a th:href="@{/admin/chambres}">Gestion des chambres</a>
+            <a th:href="@{/admin/reservations}">Gestion des réservations</a>
+            <a th:href="@{/admin/utilisateurs}">Gestion des utilisateurs</a>
+        </nav>
+
+        <form th:action="@{/deconnexion}" method="post">
+            <button type="submit" class="logout">Déconnexion</button>
+        </form>
+
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <header>
+            <h1>Gestion des hôtels</h1>
+            <p>Ajouter, modifier et supprimer les hôtels.</p>
+        </header>
+
+        <!-- MESSAGES -->
+        <p th:if="${message}" th:text="${message}"
+           style="color:green; margin-top:20px;"></p>
+
+        <p th:if="${erreur}" th:text="${erreur}"
+           style="color:red; margin-top:20px;"></p>
+
+        <!-- BOUTON AJOUTER -->
+        <div style="margin:25px 0;">
+            <a th:href="@{/admin/hotels/ajouter}"
+               style="background:#3984ae; color:white;
+                      padding:12px 20px; border-radius:10px;
+                      text-decoration:none;">
+                + Ajouter un hôtel
+            </a>
+        </div>
+
+        <!-- TABLEAU DES HOTELS -->
+        <section class="welcome-card">
+
+            <h2>Liste des hôtels</h2>
+
+            <div style="overflow-x:auto;">
+
+                <table style="width:100%; border-collapse:collapse;
+                              margin-top:20px;">
+
+                    <thead>
+                        <tr style="background:#dff2fc;">
+                            <th style="padding:12px;">Photo</th>
+                            <th style="padding:12px;">Nom</th>
+                            <th style="padding:12px;">Adresse</th>
+                            <th style="padding:12px;">Description</th>
+                            <th style="padding:12px;">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="hotel : ${hotels}"
+                            style="border-bottom:1px solid #ddd;">
+
+                            <td style="padding:12px;">
+                                <img th:if="${hotel.photo != null
+                                             and !#strings.isEmpty(hotel.photo)}"
+                                     th:src="@{/images/{photo}(photo=${hotel.photo})}"
+                                     alt="Photo hôtel"
+                                     style="width:90px;height:65px;
+                                            object-fit:cover;border-radius:8px;">
+                                <span th:if="${hotel.photo == null
+                                              or #strings.isEmpty(hotel.photo)}">
+                                    Aucune photo
+                                </span>
+                            </td>
+
+                            <td style="padding:12px;"
+                                th:text="${hotel.nom}"></td>
+
+                            <td style="padding:12px;"
+                                th:text="${hotel.adresse}"></td>
+
+                            <td style="padding:12px;"
+                                th:text="${hotel.description}"></td>
+
+                            <td style="padding:12px;">
+
+                                <a th:href="@{/admin/hotels/modifier/{id}(id=${hotel.id})}"
+                                   style="color:#2879a5;">
+                                    Modifier
+                                </a>
+
+                                <form th:action="@{/admin/hotels/supprimer/{id}(id=${hotel.id})}"
+                                      method="post"
+                                      style="margin-top:10px;">
+
+                                    <button type="submit"
+                                            onclick="return confirm('Voulez-vous vraiment supprimer cet hôtel ?')"
+                                            style="background:#f5d7e5;
+                                                   color:#9c4268;
+                                                   border:none;
+                                                   padding:8px 12px;
+                                                   border-radius:7px;
+                                                   cursor:pointer;">
+                                        Supprimer
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(hotels)}">
+                            <td colspan="5"
+                                style="padding:20px;text-align:center;">
+                                Aucun hôtel enregistré.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

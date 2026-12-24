@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mes réservations - GestionHotel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f8ff, #fff5fb);
+            color: #19345b;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        .header {
+            min-height: 85px;
+            padding: 15px 3%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 3px 18px rgba(60, 120, 180, 0.08);
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            text-decoration: none;
+            font-size: 29px;
+            font-weight: 800;
+            color: #1598df;
+        }
+
+        .logo span {
+            color: #f36b9d;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #19345b;
+            padding: 14px 17px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: #078de0;
+            background: #edf7ff;
+        }
+
+        .logout-btn {
+            border: none;
+            background: linear-gradient(120deg, #f36b9d, #ed4d89);
+            color: white;
+            padding: 14px 21px;
+            border-radius: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px #f36b9d55;
+        }
+
+        /* CONTENU */
+
+        .container {
+            width: 96%;
+            max-width: 1550px;
+            margin: 25px auto;
+        }
+
+        /* BANNIERE */
+
+        .hero {
+            min-height: 180px;
+            border-radius: 25px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 35px;
+            color: white;
+            background:
+                radial-gradient(circle at 80% 20%, #ffffff44, transparent 25%),
+                linear-gradient(115deg, #219ddd, #65c2ed 58%, #f5b8d6);
+            box-shadow: 0 8px 25px rgba(55, 145, 205, 0.18);
+            margin-bottom: 30px;
+        }
+
+        .hero-icon {
+            font-size: 65px;
+            margin-right: 30px;
+        }
+
+        .hero h1 {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        /* TITRE SECTION */
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 30px 5px 20px;
+            flex-wrap: wrap;
+        }
+
+        .section-title h2 {
+            font-size: 23px;
+            margin-bottom: 6px;
+        }
+
+        .section-title p {
+            color: #71829a;
+            font-size: 14px;
+        }
+
+        .new-reservation {
+            text-decoration: none;
+            background: linear-gradient(120deg, #219ddd, #1687d2);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .new-reservation:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px #219ddd55;
+        }
+
+        /* CARTES RESERVATIONS */
+
+        .reservation-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .reservation-card {
+            background: white;
+            border-radius: 22px;
+            padding: 25px;
+            display: grid;
+            grid-template-columns: 220px minmax(220px, 1.5fr) minmax(160px, 0.8fr) minmax(220px, 1fr);
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 5px 20px rgba(64, 117, 174, 0.10);
+            border: 1px solid #edf3fb;
+            transition: 0.3s;
+        }
+
+        .reservation-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 25px rgba(64, 117, 174, 0.16);
+        }
+
+        /* PHOTO */
+
+        .hotel-photo {
+            width: 100%;
+            height: 165px;
+            border-radius: 15px;
+            object-fit: cover;
+            background: #eaf5ff;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 165px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #d9f0ff, #fbe1ef);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 65px;
+        }
+
+        /* INFORMATIONS HOTEL */
+
+        .hotel-label {
+            display: block;
+            color: #2799dc;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .hotel-info h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+            color: #19345b;
+        }
+
+        .hotel-address {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .detail-line {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            color: #435675;
+            margin: 9px 0;
+        }
+
+        .detail-icon {
+            font-size: 16px;
+        }
+
+        /* PRIX */
+
+        .price-column {
+            border-left: 2px solid #dcecff;
+            border-right: 2px solid #dcecff;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .price-box {
+            background: linear-gradient(135deg, #e8f3ff, #dceeff);
+            border-radius: 13px;
+            padding: 24px 10px;
+        }
+
+        .price-box span {
+            display: block;
+            color: #1260ae;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .total-price {
+            display: block;
+            color: #0865bc;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        /* STATUTS */
+
+        .status-column {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 12px 19px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .status-validee {
+            background: #dff6e8;
+            color: #168044;
+        }
+
+        .status-refusee {
+            background: #ffe1e1;
+            color: #d12c2c;
+        }
+
+        .status-attente {
+            background: #fff0c9;
+            color: #d1810a;
+        }
+
+        .status-ancienne {
+            background: #e8edf2;
+            color: #555;
+        }
+
+        .reservation-date {
+            font-size: 13px;
+            color: #63738b;
+        }
+
+        /* MESSAGES */
+
+        .status-message {
+            grid-column: 1 / -1;
+            padding: 14px 17px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .message-validee {
+            background: #effaf3;
+            color: #21834a;
+        }
+
+        .message-refusee {
+            background: #fff0f0;
+            color: #c0392b;
+        }
+
+        .message-attente {
+            background: #fff8e9;
+            color: #96620b;
+        }
+
+        .message-refusee p {
+            margin-top: 5px;
+        }
+
+        /* IDENTIFIANT */
+
+        .reservation-id {
+            font-size: 12px;
+            color: #8a98aa;
+            margin-top: 3px;
+        }
+
+        /* AUCUNE RESERVATION */
+
+        .empty-state {
+            text-align: center;
+            padding: 65px 25px;
+            background: white;
+            border-radius: 22px;
+            box-shadow: 0 5px 20px rgba(64, 117, 174, 0.10);
+        }
+
+        .empty-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h2 {
+            margin-bottom: 12px;
+            font-size: 23px;
+        }
+
+        .empty-state p {
+            color: #71829a;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .primary-button {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            background: #219ddd;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        /* AIDE ET FOOTER */
+
+        .help {
+            margin: 25px 5px;
+            color: #526783;
+            font-size: 14px;
+        }
+
+        .help a {
+            color: #168fda;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #8291a6;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .reservation-card {
+                grid-template-columns: 180px 1fr 1fr;
+            }
+
+            .price-column {
+                border-right: none;
+            }
+
+            .status-column {
+                grid-column: 2 / -1;
+                flex-direction: row;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            .status-message {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .header {
+                justify-content: center;
+            }
+
+            .navbar {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .hero-icon {
+                font-size: 40px;
+                margin-right: 15px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .reservation-card {
+                grid-template-columns: 1fr;
+                padding: 18px;
+                gap: 18px;
+            }
+
+            .hotel-photo,
+            .photo-placeholder {
+                height: 210px;
+            }
+
+            .price-column {
+                border: none;
+                border-top: 2px solid #dcecff;
+                border-bottom: 2px solid #dcecff;
+                padding: 15px 0;
+            }
+
+            .status-column {
+                grid-column: auto;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .status-message {
+                grid-column: auto;
+            }
+
+            .section-title {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <a th:href="@{/accueil}" class="logo">
+        Gestion<span>Hotel</span>
+    </a>
+
+    <nav class="navbar">
+        <a th:href="@{/accueil}">⌂ Accueil</a>
+        <a th:href="@{/hotels}">⌕ Nos hôtels</a>
+        <a th:href="@{/mes-reservations}" class="active">
+            ▦ Mes réservations
+        </a>
+        <a th:href="@{/mon-profil}">♙ Mon profil</a>
+    </nav>
+
+    <form th:action="@{/deconnexion}" method="post">
+        <button type="submit" class="logout-btn">
+            ⇥ Déconnexion
+        </button>
+    </form>
+
+</header>
+
+<main class="container">
+
+    <!-- BANNIERE -->
+
+    <section class="hero">
+        <div class="hero-icon">▦</div>
+
+        <div>
+            <h1>Mes réservations</h1>
+            <p>Retrouvez ici toutes vos réservations d'hôtel.</p>
+        </div>
+    </section>
+
+    <!-- AUCUNE RESERVATION -->
+
+    <section class="empty-state"
+             th:if="${#lists.isEmpty(reservations)}">
+
+        <div class="empty-icon">🏨</div>
+
+        <h2>Aucune réservation pour le moment</h2>
+
+        <p>
+            Vous n'avez pas encore effectué de réservation.
+            Découvrez nos hôtels et préparez votre prochain séjour.
+        </p>
+
+        <a th:href="@{/hotels}" class="primary-button">
+            Rechercher un hôtel
+        </a>
+
+    </section>
+
+    <!-- LISTE DES RESERVATIONS -->
+
+    <section class="reservations-section"
+             th:unless="${#lists.isEmpty(reservations)}">
+
+        <div class="section-title">
+
+            <div>
+                <h2>Votre historique</h2>
+                <p>Les détails de vos séjours</p>
+            </div>
+
+            <a th:href="@{/hotels}" class="new-reservation">
+                + Nouvelle réservation
+            </a>
+
+        </div>
+
+        <div class="reservation-list">
+
+            <article class="reservation-card"
+                     th:each="reservation : ${reservations}">
+
+                <!-- PHOTO HOTEL -->
+
+                <div>
+                    <img th:if="${reservation.chambre.hotel.photo != null
+                                 and !#strings.isEmpty(reservation.chambre.hotel.photo)}"
+                         th:src="@{/images/{photo}(photo=${reservation.chambre.hotel.photo})}"
+                         class="hotel-photo"
+                         alt="Photo de l'hôtel">
+
+                    <div th:unless="${reservation.chambre.hotel.photo != null
+                                      and !#strings.isEmpty(reservation.chambre.hotel.photo)}"
+                         class="photo-placeholder">
+                        🏨
+                    </div>
+                </div>
+
+                <!-- INFORMATIONS HOTEL -->
+
+                <div class="hotel-info">
+
+                    <span class="hotel-label">VOTRE HÔTEL</span>
+
+                    <h3 th:text="${reservation.chambre.hotel.nom}">
+                        Nom de l'hôtel
+                    </h3>
+
+                    <p class="hotel-address">
+                        📍
+                        <span th:text="${reservation.chambre.hotel.adresse}">
+                            Adresse de l'hôtel
+                        </span>
+                    </p>
+
+                    <div class="detail-line">
+                        <span class="detail-icon">🛏️</span>
+                        <span th:text="${reservation.chambre.type}">
+                            Chambre moderne
+                        </span>
+                    </div>
+
+                    <div class="detail-line">
+                        <span class="detail-icon">📅</span>
+                        <span>
+                            Du <strong th:text="${reservation.dateArrivee}">2026-11-20</strong>
+                            au <strong th:text="${reservation.dateDepart}">2026-11-22</strong>
+                            (<span th:text="${reservation.nombreNuits}">2</span> nuits)
+                        </span>
+                    </div>
+
+                    <div class="detail-line">
+                        <span class="detail-icon">👥</span>
+                        <span>
+                            <strong th:text="${reservation.nombreClients}">2</strong>
+                            clients
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- PRIX TOTAL -->
+
+                <div class="price-column">
+
+                    <div class="price-box">
+                        <span>Prix total</span>
+
+                        <strong class="total-price">
+                            <span th:text="${#numbers.formatDecimal(reservation.prixTotal, 0, 'COMMA', 0, 'POINT')}">
+                                500 000
+                            </span>
+                            Ar
+                        </strong>
+                    </div>
+
+                </div>
+
+                <!-- STATUT -->
+
+                <div class="status-column">
+
+                    <span class="status"
+                          th:classappend="${reservation.statut == 'Validée' or reservation.statut == 'Confirmée'} ? 'status-validee' :
+                                          (${reservation.statut == 'Refusée'} ? 'status-refusee' :
+                                          (${reservation.statut == 'En attente'} ? 'status-attente' : 'status-ancienne'))"
+                          th:text="${reservation.statut == 'Validée' or reservation.statut == 'Confirmée'} ? '✓ Réservée' :
+                                   (${reservation.statut == 'Refusée'} ? '✕ Refusée' :
+                                   (${reservation.statut == 'En attente'} ? '⏳ En attente' : reservation.statut))">
+                        Statut
+                    </span>
+
+                    <p class="reservation-date">
+                        ▦ Réservation N°
+                        <strong th:text="${reservation.id}">1</strong>
+                    </p>
+
+                </div>
+
+                <!-- MESSAGE VALIDEE -->
+
+                <div th:if="${reservation.statut == 'Validée'
+                              or reservation.statut == 'Confirmée'}"
+                     class="status-message message-validee">
+
+                    <strong>✓ Bonne nouvelle !</strong>
+                    Votre réservation a été validée par l'administrateur.
+
+                </div>
+
+                <!-- MESSAGE REFUSEE -->
+
+                <div th:if="${reservation.statut == 'Refusée'}"
+                     class="status-message message-refusee">
+
+                    <strong>Information : votre réservation a été refusée.</strong>
+
+                    <p>
+                        Nous sommes désolés, votre réservation n'a pas été acceptée.
+                    </p>
+
+                    <p th:if="${reservation.motifRefus != null
+                                and !#strings.isEmpty(reservation.motifRefus)}">
+
+                        <strong>Motif du refus :</strong>
+
+                        <span th:text="${reservation.motifRefus}">
+                            Motif communiqué par l'administrateur
+                        </span>
+
+                    </p>
+
+                </div>
+
+                <!-- MESSAGE EN ATTENTE -->
+
+                <div th:if="${reservation.statut == 'En attente'}"
+                     class="status-message message-attente">
+
+                    <strong>⏳ Réservation en attente :</strong>
+
+                    Votre réservation est en cours de traitement.
+                    Veuillez patienter pendant que l'administrateur
+                    examine votre demande.
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <div class="help">
+        ℹ️ Besoin d'aide ? Contactez notre service client.
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 GestionHotel - Tous droits réservés.</p>
+</footer>
+
+</body>
+</html>

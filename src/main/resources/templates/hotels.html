@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réserver un hôtel - GestionHotel</title>
+    <link rel="stylesheet" th:href="@{/css/hotels.css}">
+</head>
+
+<body>
+
+<header class="header">
+    <a href="/accueil" class="logo">Gestion<span>Hotel</span></a>
+
+    <nav class="navbar">
+        <a href="/accueil">Accueil</a>
+        <a href="/hotels" class="active">Rechercher un hôtel</a>
+        <a href="/mes-reservations">Mes réservations</a>
+        <a th:href="@{/mon-profil}">Mon profil</a>
+    </nav>
+
+    <form th:action="@{/deconnexion}" method="post">
+        <button type="submit" class="logout-btn">Déconnexion</button>
+    </form>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <span class="intro-label">VOTRE PROCHAIN SÉJOUR</span>
+        <h1>Réservez votre hôtel</h1>
+        <p>Choisissez votre hôtel, votre chambre et vos dates de séjour.</p>
+    </section>
+
+    <section class="hotel-section">
+
+        <div class="section-heading">
+            <h2>Formulaire de réservation</h2>
+            <p>Remplissez les informations ci-dessous.</p>
+        </div>
+
+        <form class="search-form reservation-form"
+              th:action="@{/reservation/nouvelle}"
+              method="get"
+              style="display:flex; flex-direction:column; gap:18px; max-width:650px; margin:auto;">
+
+            <label for="hotelId">Nom de l'hôtel</label>
+
+            <select id="hotelId" name="hotelId" required
+                    onchange="chargerChambres()">
+
+                <option value="">Choisir un hôtel</option>
+
+                <option th:each="hotel : ${hotels}"
+                        th:value="${hotel.id}"
+                        th:text="${hotel.nom}"
+                        th:attr="data-adresse=${hotel.adresse}">
+                </option>
+
+            </select>
+
+            <label for="adresse">Adresse</label>
+
+            <input type="text" id="adresse"
+                   placeholder="Adresse de l'hôtel"
+                   readonly>
+
+            <label for="chambreId">Chambre choisie</label>
+
+            <select id="chambreId" name="chambreId" required
+                    onchange="afficherPrix()">
+
+                <option value="">Choisir d'abord un hôtel</option>
+
+            </select>
+
+            <label for="prix">Prix par nuit</label>
+
+            <input type="text" id="prix"
+                   placeholder="Prix automatique"
+                   readonly>
+
+            <label for="nombreClients">Nombre de clients</label>
+
+            <input type="number" id="nombreClients"
+                   name="nombreClients"
+                   min="1" value="1" required>
+
+            <label for="dateArrivee">Date d'arrivée</label>
+
+            <input type="date" id="dateArrivee"
+                   name="dateArrivee" required>
+
+            <label for="dateDepart">Date de départ</label>
+
+            <input type="date" id="dateDepart"
+                   name="dateDepart" required>
+
+            <button type="submit" class="details-button">
+                Continuer vers la réservation
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 GestionHotel - Plateforme de réservation d'hôtels.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+    async function chargerChambres() {
+
+        const hotelSelect = document.getElementById("hotelId");
+        const chambreSelect = document.getElementById("chambreId");
+        const adresse = document.getElementById("adresse");
+        const prix = document.getElementById("prix");
+
+        const option = hotelSelect.options[hotelSelect.selectedIndex];
+
+        adresse.value = option.dataset.adresse || "";
+        chambreSelect.innerHTML =
+            '<option value="">Chargement...</option>';
+
+        prix.value = "";
+
+        if (!hotelSelect.value) {
+            chambreSelect.innerHTML =
+                '<option value="">Choisir d’abord un hôtel</option>';
+            return;
+        }
+
+        try {
+
+            const reponse = await fetch(
+                `/api/hotels/${hotelSelect.value}/chambres`
+            );
+
+            if (!reponse.ok) {
+                throw new Error("Impossible de charger les chambres");
+            }
+
+            const chambres = await reponse.json();
+
+            chambreSelect.innerHTML =
+                '<option value="">Choisir une chambre</option>';
+
+            chambres.forEach(chambre => {
+
+                const option = document.createElement("option");
+
+                option.value = chambre.id;
+                option.textContent = chambre.type;
+                option.dataset.prix = chambre.prixParNuit;
+
+                chambreSelect.appendChild(option);
+
+            });
+
+            if (chambres.length === 0) {
+                chambreSelect.innerHTML =
+                    '<option value="">Aucune chambre disponible</option>';
+            }
+
+        } catch (erreur) {
+
+            console.error(erreur);
+
+            chambreSelect.innerHTML =
+                '<option value="">Erreur de chargement</option>';
+
+        }
+    }
+
+    function afficherPrix() {
+
+        const select = document.getElementById("chambreId");
+        const option = select.options[select.selectedIndex];
+
+        if (option.dataset.prix) {
+
+            const montant = Number(option.dataset.prix);
+
+            document.getElementById("prix").value =
+                montant.toLocaleString("fr-FR") + " Ar / nuit";
+
+        } else {
+
+            document.getElementById("prix").value = "";
+
+        }
+    }
+
+    // Gestion des dates
+
+    const dateArrivee = document.getElementById("dateArrivee");
+    const dateDepart = document.getElementById("dateDepart");
+
+    const aujourdHui = new Date();
+    const annee = aujourdHui.getFullYear();
+    const mois = String(aujourdHui.getMonth() + 1).padStart(2, "0");
+    const jour = String(aujourdHui.getDate()).padStart(2, "0");
+
+    const dateMinimum = `${annee}-${mois}-${jour}`;
+
+    dateArrivee.min = dateMinimum;
+    dateDepart.min = dateMinimum;
+
+    dateArrivee.addEventListener("change", function () {
+        dateDepart.min = this.value;
+
+        if (dateDepart.value && dateDepart.value <= this.value) {
+            dateDepart.value = "";
+        }
+    });
+
+</script>
+
+</body>
+</html>

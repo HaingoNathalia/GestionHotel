@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${action} + ' - GestionHotel'">
+        Formulaire hôtel
+    </title>
+
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <h2>GestionHotel</h2>
+        <p>Administration</p>
+
+        <nav>
+            <a th:href="@{/admin}">Dashboard</a>
+            <a th:href="@{/admin/hotels}" class="active">Gestion des hôtels</a>
+            <a th:href="@{/admin/chambres}">Gestion des chambres</a>
+            <a th:href="@{/admin/reservations}">Gestion des réservations</a>
+            <a th:href="@{/admin/utilisateurs}">Gestion des utilisateurs</a>
+        </nav>
+
+        <form th:action="@{/deconnexion}" method="post">
+            <button type="submit" class="logout">Déconnexion</button>
+        </form>
+
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <header>
+            <h1 th:text="${action}">Ajouter un hôtel</h1>
+            <p>Remplissez les informations de l'établissement.</p>
+        </header>
+
+        <section class="welcome-card">
+
+           <form th:action="${hotel.id == null} ? @{/admin/hotels/enregistrer} : @{/admin/hotels/modifier/{id}(id=${hotel.id})}"
+                th:object="${hotel}"
+                method="post">
+
+                <label>Nom de l'hôtel</label>
+                <input type="text"
+                       th:field="*{nom}"
+                       placeholder="Exemple : Hôtel Le Louvre"
+                       required>
+
+                <label>Adresse</label>
+                <input type="text"
+                       th:field="*{adresse}"
+                       placeholder="Adresse de l'hôtel"
+                       required>
+
+                <label>Description</label>
+                <textarea th:field="*{description}"
+                          rows="5"
+                          placeholder="Présentez votre hôtel"></textarea>
+
+                <label>Nom du fichier photo</label>
+                <input type="text"
+                       th:field="*{photo}"
+                       placeholder="Exemple : louvre.jpg">
+
+                <p style="color:#777; margin:10px 0 20px;">
+                    La photo doit déjà être placée dans le dossier
+                    src/main/resources/static/images/.
+                </p>
+
+                <button type="submit"
+                        style="background:#3984ae;
+                               color:white;
+                               border:none;
+                               padding:13px 25px;
+                               border-radius:10px;
+                               cursor:pointer;">
+                    Enregistrer
+                </button>
+
+                <a th:href="@{/admin/hotels}"
+                   style="margin-left:15px;
+                          color:#3984ae;
+                          text-decoration:none;">
+                    Annuler
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<style>
+    .welcome-card form {
+        max-width: 650px;
+    }
+
+    .welcome-card label {
+        display: block;
+        margin-top: 18px;
+        margin-bottom: 8px;
+        color: #326f94;
+        font-weight: bold;
+    }
+
+    .welcome-card input,
+    .welcome-card textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d5e5ee;
+        border-radius: 9px;
+        font-size: 15px;
+        outline: none;
+    }
+
+    .welcome-card input:focus,
+    .welcome-card textarea:focus {
+        border-color: #3984ae;
+    }
+
+    .welcome-card textarea {
+        resize: vertical;
+    }
+</style>
+
+</body>
+</html>

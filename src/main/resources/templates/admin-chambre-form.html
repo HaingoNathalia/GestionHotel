@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire chambre - GestionHotel</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+    <style>
+        .form-container {
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-container h1 {
+            text-align: center;
+            color: #287ca5;
+            margin-bottom: 10px;
+        }
+
+        .form-description {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5e2ec;
+            border-radius: 9px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            background: #fbfdff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #75bde0;
+            box-shadow: 0 0 5px rgba(117, 189, 224, 0.3);
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-save,
+        .btn-cancel {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn-save {
+            background: #55a9d1;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #328bb8;
+        }
+
+        .btn-cancel {
+            background: #f5dce8;
+            color: #8b4565;
+        }
+
+        .btn-cancel:hover {
+            background: #edc4d7;
+        }
+
+        @media (max-width: 600px) {
+            .form-container {
+                margin: 15px;
+                padding: 22px;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <aside class="sidebar">
+        <h2>GestionHotel</h2>
+        <p>Administration</p>
+
+        <nav>
+            <a th:href="@{/admin}">Dashboard</a>
+            <a th:href="@{/admin/hotels}">Gestion des hôtels</a>
+            <a th:href="@{/admin/chambres}" class="active">Gestion des chambres</a>
+            <a th:href="@{/admin/reservations}">Gestion des réservations</a>
+            <a th:href="@{/admin/utilisateurs}">Gestion des utilisateurs</a>
+        </nav>
+
+        <form th:action="@{/deconnexion}" method="post">
+            <button type="submit">Déconnexion</button>
+        </form>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="form-container">
+
+            <h1 th:text="${action}">Ajouter une chambre</h1>
+            <p class="form-description">
+                Remplissez les informations de la chambre.
+            </p>
+
+            <form
+                th:action="${chambre.id == null} ? @{/admin/chambres/enregistrer} : @{/admin/chambres/modifier/{id}(id=${chambre.id})}"
+                th:object="${chambre}"
+                method="post">
+
+                <div class="form-group">
+                    <label>Hôtel</label>
+                    <select name="hotelId" required>
+                        <option value="">-- Choisir un hôtel --</option>
+                        <option th:each="hotel : ${hotels}"
+                                th:value="${hotel.id}"
+                                th:text="${hotel.nom}"
+                                th:selected="${chambre.hotel != null and chambre.hotel.id == hotel.id}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Type de chambre</label>
+                    <input type="text" th:field="*{type}"
+                           placeholder="Exemple : Chambre moderne" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Prix par nuit (Ar)</label>
+                    <input type="number" th:field="*{prixParNuit}"
+                           min="1" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre de personnes</label>
+                    <input type="number" th:field="*{nombrePersonnes}"
+                           min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea th:field="*{description}"
+                              placeholder="Décrivez les équipements et services de la chambre"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Nom de la photo</label>
+                    <input type="text" th:field="*{photo}"
+                           placeholder="Exemple : chambre.jpg">
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-save">
+                        Enregistrer
+                    </button>
+
+                    <a th:href="@{/admin/chambres}" class="btn-cancel">
+                        Annuler
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

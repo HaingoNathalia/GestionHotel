@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GestionHotel - Espace Client</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <header class="header">
+
+        <a href="/accueil" class="logo">
+            <span class="logo-icon">🏨</span>
+            Gestion<span class="logo-pink">Hotel</span>
+        </a>
+
+        <nav class="navbar">
+            <a href="/accueil" class="active">⌂ Accueil</a>
+            <a href="/hotels">⌕ Rechercher un hôtel</a>
+            <a href="/mes-reservations">▦ Mes réservations</a>
+            <a th:href="@{/mon-profil}">♙ Mon profil</a>
+        </nav>
+
+        <form th:action="@{/deconnexion}" method="post">
+            <button type="submit" class="logout-btn">
+                ↪ Déconnexion
+            </button>
+        </form>
+
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="dashboard-container">
+
+        <!-- Bienvenue -->
+        <section class="welcome-section">
+
+            <div class="welcome-text">
+
+                <span class="welcome-label">
+                    ♙ ESPACE CLIENT
+                </span>
+
+                <h1>
+                    Bienvenue sur <span>GestionHotel</span> !
+                </h1>
+
+                <p>
+                    Heureux de vous retrouver.
+                    Découvrez nos hôtels et préparez votre prochain séjour
+                    en toute simplicité.
+                </p>
+
+                <a href="/hotels" class="primary-btn">
+                    ⌕ Rechercher un hôtel →
+                </a>
+
+            </div>
+
+            <div class="welcome-decoration" aria-hidden="true">
+                <div class="decoration-circle">🏨</div>
+            </div>
+
+        </section>
+
+        <!-- Services du client -->
+        <section class="services-section">
+
+            <div class="section-heading">
+                <span class="heading-icon">▦</span>
+
+                <div>
+                    <h2>Votre espace personnel</h2>
+                    <p>Retrouvez facilement tous vos services.</p>
+                </div>
+            </div>
+
+            <div class="services-grid">
+
+                <!-- Rechercher un hôtel -->
+                <article class="service-card card-blue">
+
+                    <div class="service-icon blue">🏨</div>
+
+                    <div class="service-content">
+                        <h3>Rechercher un hôtel</h3>
+
+                        <p>
+                            Découvrez les hôtels disponibles,
+                            leurs chambres et leurs tarifs.
+                        </p>
+
+                        <a href="/hotels" class="service-link">
+                            Découvrir les hôtels →
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- Mes réservations -->
+                <article class="service-card card-pink">
+
+                    <div class="service-icon pink">📅</div>
+
+                    <div class="service-content">
+                        <h3>Mes réservations</h3>
+
+                        <p>
+                            Consultez vos réservations et
+                            suivez leur état.
+                        </p>
+
+                        <a href="/mes-reservations" class="service-link">
+                            Voir mes réservations →
+                        </a>
+                    </div>
+
+                </article>
+
+                <!-- Mon profil -->
+                <article class="service-card card-purple">
+
+                    <div class="service-icon purple">👤</div>
+
+                    <div class="service-content">
+                        <h3>Mon profil</h3>
+
+                        <p>
+                            Consultez vos informations personnelles
+                            et gérez votre compte.
+                        </p>
+
+                        <a href="/profil" class="service-link">
+                            Consulter mon profil →
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Message de fin -->
+        <section class="logout-section">
+
+            <div class="goodbye-message">
+                <h2>♡ À bientôt sur GestionHotel !</h2>
+
+                <p>
+                    Merci d'utiliser notre plateforme de réservation.
+                </p>
+            </div>
+
+            <form th:action="@{/deconnexion}" method="post">
+                <button type="submit" class="logout-bottom-btn">
+                    ↪ Se déconnecter
+                </button>
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <p>
+            © 2026 GestionHotel - Plateforme de réservation d'hôtels.
+        </p>
+    </footer>
+
+</body>
+</html>

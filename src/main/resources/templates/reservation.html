@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Réservation - GestionHotel</title>
+
+    <link rel="stylesheet" th:href="@{/css/reservation.css}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Gestion<span>Hotel</span></div>
+
+    <nav>
+        <a th:href="@{/accueil}">Accueil</a>
+        <a th:href="@{/hotels}">Rechercher un hôtel</a>
+        <a th:href="@{/mes-reservations}">Mes réservations</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <a th:href="@{/hotels}" class="back-link">
+        ← Retour aux hôtels
+    </a>
+
+    <section class="reservation-card">
+
+        <div class="reservation-title">
+            <h1>Récapitulatif de votre réservation</h1>
+            <p>Vérifiez les informations avant de confirmer.</p>
+        </div>
+
+        <form th:action="@{/reservation/confirmer}" method="post">
+
+            <input type="hidden"
+                   name="chambreId"
+                   th:value="${chambre.id}">
+
+            <input type="hidden"
+                   name="nombreClients"
+                   th:value="${nombreClients}">
+
+            <input type="hidden"
+                   name="dateArrivee"
+                   th:value="${dateArrivee}">
+
+            <input type="hidden"
+                   name="dateDepart"
+                   th:value="${dateDepart}">
+
+            <div class="form-group">
+                <label>Nom de l'hôtel</label>
+                <input type="text"
+                       th:value="${hotel.nom}"
+                       readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Adresse</label>
+                <input type="text"
+                       th:value="${hotel.adresse}"
+                       readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Chambre choisie</label>
+                <input type="text"
+                       th:value="${chambre.type}"
+                       readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Nombre de clients</label>
+                <input type="text"
+                       th:value="${nombreClients}"
+                       readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Date d'arrivée</label>
+                <input type="date"
+                       th:value="${dateArrivee}"
+                       readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Date de départ</label>
+                <input type="date"
+                       th:value="${dateDepart}"
+                       readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Nombre de nuits</label>
+                <input type="text"
+                       th:value="${nombreNuits}"
+                       readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Prix par nuit</label>
+                <input type="text"
+                       th:value="${#numbers.formatDecimal(chambre.prixParNuit, 0, 'COMMA', 0, 'POINT') + ' Ar'}"
+                       readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Prix total du séjour</label>
+                <input type="text"
+                       th:value="${#numbers.formatDecimal(prixTotal, 0, 'COMMA', 0, 'POINT') + ' Ar'}"
+                       readonly>
+            </div>
+
+            <button type="submit" class="submit-button">
+                Confirmer la réservation
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 GestionHotel - Tous droits réservés</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon profil - GestionHotel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f3f8fc;
+            color: #334155;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 3px 18px rgba(40, 80, 120, 0.06);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #e77ca8;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: #3498db;
+        }
+
+        /* PAGE */
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading .small-title {
+            color: #e77ca8;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            color: #263b59;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #8492a6;
+            font-size: 14px;
+        }
+
+        /* LAYOUT */
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 30px rgba(45, 80, 120, 0.06);
+            border: 1px solid #edf2f7;
+        }
+
+        /* PROFILE SIDE */
+
+        .profile-sidebar {
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-cover {
+            height: 105px;
+            background: linear-gradient(120deg, #b8e8fa, #d8eaff, #f9d4e5);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .avatar {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #64b5e5, #e77ca8);
+            border: 5px solid white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 43px;
+            margin: 48px auto 18px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(50, 130, 190, .18);
+        }
+
+        .profile-sidebar h2 {
+            color: #263b59;
+            font-size: 20px;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-sidebar .email {
+            font-size: 13px;
+            color: #94a3b8;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 8px 17px;
+            border-radius: 30px;
+            background: #eaf6ff;
+            color: #3498db;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: #edf1f5;
+            margin: 25px 0;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            text-decoration: none;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 10px;
+            margin-bottom: 7px;
+            transition: .3s;
+            text-align: left;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #edf7ff;
+            color: #3498db;
+        }
+
+        .sidebar-link span {
+            font-size: 18px;
+        }
+
+        /* CONTENT */
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .section-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: #eaf6ff;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .section-title h2 {
+            color: #263b59;
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: #e6f8ed;
+            color: #24834a;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .message.error {
+            background: #fff0f0;
+            color: #c24141;
+        }
+
+        /* FORMS */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #334155;
+            transition: .3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #65b5e5;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(101, 181, 229, .12);
+        }
+
+        input::placeholder {
+            color: #b0bac8;
+        }
+
+        .main-button {
+            border: none;
+            padding: 14px 22px;
+            background: linear-gradient(110deg, #3498db, #63b5e5);
+            color: white;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .main-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, .25);
+        }
+
+        .password-button {
+            background: linear-gradient(110deg, #e77ca8, #ef9cba);
+        }
+
+        .password-button:hover {
+            box-shadow: 0 6px 15px rgba(231, 124, 168, .25);
+        }
+
+        .security-note {
+            background: #fff5f9;
+            border: 1px solid #f8dce8;
+            color: #a85d7b;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sidebar {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .navbar {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .card {
+                padding: 21px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .main-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <a th:href="@{/accueil}" class="logo">
+        Gestion<span>Hotel</span>
+    </a>
+
+    <nav class="navbar">
+        <a th:href="@{/accueil}">Accueil</a>
+        <a th:href="@{/hotels}">Nos hôtels</a>
+        <a th:href="@{/mes-reservations}">Mes réservations</a>
+        <a th:href="@{/mon-profil}" class="active">Mon profil</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <div class="small-title">ESPACE PERSONNEL</div>
+        <h1>Mon profil</h1>
+        <p>Gérez vos informations personnelles et la sécurité de votre compte.</p>
+    </div>
+
+    <div class="profile-layout">
+
+        <!-- CARTE DU PROFIL -->
+        <aside class="card profile-sidebar">
+
+            <div class="profile-cover"></div>
+
+            <div class="avatar">👤</div>
+
+            <h2 th:text="${utilisateur.nom}">Nom du client</h2>
+
+            <p class="email" th:text="${utilisateur.email}">
+                adresse@email.com
+            </p>
+
+            <span class="profile-badge">
+                ✦ Client GestionHotel
+            </span>
+
+            <div class="sidebar-divider"></div>
+
+            <a th:href="@{/accueil}" class="sidebar-link">
+                <span>⌂</span> Tableau de bord
+            </a>
+
+            <a th:href="@{/mes-reservations}" class="sidebar-link">
+                <span>▣</span> Mes réservations
+            </a>
+
+            <a th:href="@{/hotels}" class="sidebar-link">
+                <span>⌕</span> Rechercher un hôtel
+            </a>
+
+            <a th:href="@{/mon-profil}" class="sidebar-link active">
+                <span>♙</span> Mon profil
+            </a>
+
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <div class="content">
+
+            <!-- INFORMATIONS PERSONNELLES -->
+            <section class="card">
+
+                <div class="section-title">
+                    <div class="section-icon">♙</div>
+
+                    <div>
+                        <h2>Informations personnelles</h2>
+                        <p>Modifiez les informations de votre compte.</p>
+                    </div>
+                </div>
+
+                <div class="message" th:if="${param.succes}">
+                    ✓ Vos informations ont été mises à jour avec succès.
+                </div>
+
+                <div class="message error" th:if="${param.erreur}">
+                    Une erreur est survenue. Vérifiez les informations saisies.
+                </div>
+
+                <form th:action="@{/mon-profil/modifier}" method="post">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="nom">Nom complet</label>
+
+                            <input type="text"
+                                   id="nom"
+                                   name="nom"
+                                   th:value="${utilisateur.nom}"
+                                   placeholder="Votre nom"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Adresse email</label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   th:value="${utilisateur.email}"
+                                   placeholder="Votre adresse email"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="main-button">
+                        Enregistrer les modifications
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- SECURITE -->
+            <section class="card">
+
+                <div class="section-title">
+                    <div class="section-icon"
+                         style="background:#fff0f6; color:#e77ca8;">
+                        ♧
+                    </div>
+
+                    <div>
+                        <h2>Sécurité du compte</h2>
+                        <p>Modifiez votre mot de passe pour protéger votre compte.</p>
+                    </div>
+                </div>
+
+                <div class="security-note">
+                    🔒 Pour votre sécurité, utilisez un mot de passe personnel
+                    et évitez de le partager.
+                </div>
+
+                <form th:action="@{/mon-profil/changer-de-mot-de-passe}"
+                      method="post">
+
+                    <div class="form-group">
+                        <label for="ancienMotDePasse">
+                            Ancien mot de passe
+                        </label>
+
+                        <input type="password"
+                               id="ancienMotDePasse"
+                               name="ancienMotDePasse"
+                               placeholder="Saisissez votre ancien mot de passe"
+                               required>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="nouveauMotDePasse">
+                                Nouveau mot de passe
+                            </label>
+
+                            <input type="password"
+                                   id="nouveauMotDePasse"
+                                   name="nouveauMotDePasse"
+                                   minlength="8"
+                                   placeholder="Minimum 8 caractères"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmationMotDePasse">
+                                Confirmer le mot de passe
+                            </label>
+
+                            <input type="password"
+                                   id="confirmationMotDePasse"
+                                   name="confirmationMotDePasse"
+                                   minlength="8"
+                                   placeholder="Confirmez le mot de passe"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="main-button password-button">
+                        Changer mon mot de passe
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 GestionHotel - Tous droits réservés.
+</footer>
+
+</body>
+</html>

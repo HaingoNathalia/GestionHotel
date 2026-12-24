@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestion des chambres - GestionHotel</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <h2>GestionHotel</h2>
+        <p>Administration</p>
+
+        <nav>
+            <a th:href="@{/admin}">Dashboard</a>
+            <a th:href="@{/admin/hotels}">Gestion des hôtels</a>
+            <a th:href="@{/admin/chambres}" class="active">Gestion des chambres</a>
+            <a th:href="@{/admin/reservations}">Gestion des réservations</a>
+            <a th:href="@{/admin/utilisateurs}">Gestion des utilisateurs</a>
+        </nav>
+
+        <form th:action="@{/deconnexion}" method="post">
+            <button type="submit" class="logout">Déconnexion</button>
+        </form>
+
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <header>
+            <h1>Gestion des chambres</h1>
+            <p>Consultez et gérez les chambres de vos hôtels.</p>
+        </header>
+
+        <!-- MESSAGES -->
+        <p th:if="${message}" th:text="${message}"
+           style="color:green; margin-top:20px;"></p>
+
+        <p th:if="${erreur}" th:text="${erreur}"
+           style="color:red; margin-top:20px;"></p>
+
+        <!-- AJOUTER -->
+        <div style="margin:25px 0;">
+            <a th:href="@{/admin/chambres/ajouter}"
+               style="background:#3984ae; color:white;
+                      padding:12px 20px; border-radius:10px;
+                      text-decoration:none;">
+                + Ajouter une chambre
+            </a>
+        </div>
+
+        <!-- TABLEAU -->
+        <section class="welcome-card">
+
+            <h2>Liste des chambres</h2>
+
+            <div style="overflow-x:auto;">
+
+                <table style="width:100%; border-collapse:collapse;
+                              margin-top:20px;">
+
+                    <thead>
+                        <tr style="background:#dff2fc;">
+                            <th style="padding:12px;">Photo</th>
+                            <th style="padding:12px;">Hôtel</th>
+                            <th style="padding:12px;">Type</th>
+                            <th style="padding:12px;">Prix / nuit</th>
+                            <th style="padding:12px;">Personnes</th>
+                            <th style="padding:12px;">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="chambre : ${chambres}"
+                            style="border-bottom:1px solid #ddd;">
+
+                            <td style="padding:12px;">
+                                <img th:if="${chambre.photo != null
+                                             and !#strings.isEmpty(chambre.photo)}"
+                                     th:src="@{/images/{photo}(photo=${chambre.photo})}"
+                                     alt="Photo chambre"
+                                     style="width:80px;height:60px;
+                                            object-fit:cover;border-radius:8px;">
+
+                                <span th:if="${chambre.photo == null
+                                              or #strings.isEmpty(chambre.photo)}">
+                                    Aucune photo
+                                </span>
+                            </td>
+
+                            <td style="padding:12px;"
+                                th:text="${chambre.hotel != null ? chambre.hotel.nom : 'Non associé'}">
+                            </td>
+
+                            <td style="padding:12px;"
+                                th:text="${chambre.type}">
+                            </td>
+
+                            <td style="padding:12px;"
+                                th:text="${#numbers.formatDecimal(chambre.prixParNuit, 0, 'COMMA', 0, 'POINT')} + ' Ar'">
+                            </td>
+
+                            <td style="padding:12px;"
+                                th:text="${chambre.nombrePersonnes}">
+                            </td>
+
+                            <td style="padding:12px;">
+
+                                <a th:href="@{/admin/chambres/modifier/{id}(id=${chambre.id})}"
+                                   style="color:#2879a5;">
+                                    Modifier
+                                </a>
+
+                                <form th:action="@{/admin/chambres/supprimer/{id}(id=${chambre.id})}"
+                                      method="post"
+                                      style="margin-top:10px;">
+
+                                    <button type="submit"
+                                            onclick="return confirm('Voulez-vous vraiment supprimer cette chambre ?')"
+                                            style="background:#f5d7e5;
+                                                   color:#9c4268;
+                                                   border:none;
+                                                   padding:8px 12px;
+                                                   border-radius:7px;
+                                                   cursor:pointer;">
+                                        Supprimer
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(chambres)}">
+                            <td colspan="6"
+                                style="padding:20px;text-align:center;">
+                                Aucune chambre enregistrée.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

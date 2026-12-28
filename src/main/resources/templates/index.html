@@ -1,20 +1,28 @@
-
+```html
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>GestionHotel - Accueil</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body>
 
-    <h1>Bienvenue sur GestionHotel</h1>
+<body class="home-page">
 
-    <p>Votre plateforme de réservation d'hôtels.</p>
+    <main class="accueil">
+        <h1>Bienvenue sur GestionHotel</h1>
 
-    <h2>Réservez votre séjour en toute simplicité !</h2>
+        <p>Votre plateforme de réservation d'hôtels.</p>
 
-    <button>Découvrir nos hôtels</button>
+        <h2>Réservez votre séjour en toute simplicité !</h2>
+
+        <a th:href="@{/hotels}" class="btn-decouvrir">
+            Découvrir nos hôtels
+        </a>
+    </main>
 
 </body>
 </html>
